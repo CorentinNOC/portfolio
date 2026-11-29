@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+/* Thème sombre piloté par l'attribut data-theme sur <html> (et pas par le réglage du système) */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@font-face {
+  font-family: 'AvantGarde';
+  src: url('./fonts/ITCAvantGardeStd-Md.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AvantGarde';
+  src: url('./fonts/ITCAvantGardeStd-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-bg: #111827;
+  --color-primary: #9ab2e9;
+  --color-secondary: #eeeef8;
+
+  --font-sans: 'AvantGarde', system-ui, sans-serif;
+  --ease-wave: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  [data-theme='dark'] {
+    --color-bg: #111827;
+    --color-primary: #9ab2e9;
+    --color-secondary: #eeeef8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  section {
+    scroll-margin-top: 5rem;
+  } /* hauteur du header sticky */
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@keyframes grain {
+  0%,
+  100% {
+    transform: translate(0);
+  }
+
+  10% {
+    transform: translate(-5%, -10%);
+  }
+
+  20% {
+    transform: translate(-15%, 5%);
+  }
+
+  30% {
+    transform: translate(7%, -25%);
+  }
+
+  40% {
+    transform: translate(-5%, 25%);
+  }
+
+  50% {
+    transform: translate(-15%, 10%);
+  }
+
+  60% {
+    transform: translate(15%);
+  }
+
+  70% {
+    transform: translate(0%, 15%);
+  }
+
+  80% {
+    transform: translate(3%, 35%);
+  }
+
+  90% {
+    transform: translate(-10%, 10%);
+  }
+}
+
+body:before {
+  content: '';
+  opacity: 0.5;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url(./noise.png);
+  width: 300%;
+  height: 300%;
+  animation: 8s steps(10, end) infinite grain;
+  position: fixed;
+  top: -100%;
+  left: -50%;
+}
