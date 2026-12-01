@@ -6,7 +6,7 @@
           <a class="p-2" href="https://github.com/CorentinNOC">Github</a>
         </li>
         <li class="flex justify-center border hover:bg-secondary/25">
-          <a class="p-2" href="www.linkedin.com/in/corentin-nicolas-89a42b453">LinkedIn</a>
+          <a class="p-2" href="https://www.linkedin.com/in/corentin-nicolas-89a42b453/">LinkedIn</a>
         </li>
         <li class="flex justify-center border hover:bg-secondary/25">
           <a class="p-2" href="/Corentin-Nicolas-CV.pdf" target="_blank" rel="noopener">CV</a>
